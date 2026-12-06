@@ -1,0 +1,11 @@
+{
+  "name": "autoline-theme",
+  "private": true,
+  "scripts": {
+    "build": "sass --no-source-map --silence-deprecation=import assets/scss/style.scss assets/css/style.css && sass --no-source-map --silence-deprecation=import --style=compressed assets/scss/style.scss assets/css/style.min.css",
+    "watch": "sass --watch --no-source-map --silence-deprecation=import --style=compressed assets/scss/style.scss assets/css/style.min.css"
+  },
+  "devDependencies": {
+    "sass": "1.80.6"
+  }
+}

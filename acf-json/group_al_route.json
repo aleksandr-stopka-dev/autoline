@@ -1,0 +1,368 @@
+{
+    "key": "group_al_route",
+    "title": "Рейс",
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "route"
+            }
+        ]
+    ],
+    "position": "acf_after_title",
+    "style": "default",
+    "fields": [
+        {
+            "key": "field_al_r_tab_main",
+            "label": "Основное",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_r_from",
+            "label": "Откуда",
+            "name": "from_city",
+            "type": "text",
+            "required": 1,
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_r_to",
+            "label": "Куда",
+            "name": "to_city",
+            "type": "text",
+            "required": 1,
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_r_dep",
+            "label": "Отправление",
+            "name": "dep_time",
+            "type": "text",
+            "placeholder": "11:00",
+            "wrapper": {
+                "width": 33
+            }
+        },
+        {
+            "key": "field_al_r_arr",
+            "label": "Прибытие",
+            "name": "arr_time",
+            "type": "text",
+            "placeholder": "19:30",
+            "wrapper": {
+                "width": 33
+            }
+        },
+        {
+            "key": "field_al_r_dur",
+            "label": "В пути",
+            "name": "duration",
+            "type": "text",
+            "placeholder": "8 ч 30 мин",
+            "wrapper": {
+                "width": 33
+            }
+        },
+        {
+            "key": "field_al_r_days",
+            "label": "Дни недели",
+            "name": "days",
+            "type": "checkbox",
+            "choices": {
+                "1": "Пн",
+                "2": "Вт",
+                "3": "Ср",
+                "4": "Чт",
+                "5": "Пт",
+                "6": "Сб",
+                "7": "Вс"
+            },
+            "layout": "horizontal",
+            "toggle": 1,
+            "return_format": "value"
+        },
+        {
+            "key": "field_al_r_checkpoint",
+            "label": "КПП",
+            "name": "checkpoint",
+            "type": "text",
+            "placeholder": "Бугаёвка / Танюшевка"
+        },
+        {
+            "key": "field_al_r_transport",
+            "label": "Транспорт",
+            "name": "transport",
+            "type": "checkbox",
+            "choices": {
+                "minivan": "Минивэн, 8 мест",
+                "sprinter": "Mercedes Sprinter, 16–20 мест"
+            },
+            "layout": "horizontal"
+        },
+        {
+            "key": "field_al_r_vehicles",
+            "label": "Машины на рейсе",
+            "name": "vehicles",
+            "type": "checkbox",
+            "choices": [],
+            "layout": "horizontal",
+            "instructions": "Список берётся из «Настройки сайта → Автопарк и гарантии». Пусто — на сайте показывается общий тип транспорта."
+        },
+        {
+            "key": "field_al_r_return",
+            "label": "Обратный рейс",
+            "name": "return_route",
+            "type": "post_object",
+            "post_type": [
+                "route"
+            ],
+            "allow_null": 1,
+            "return_format": "id"
+        },
+        {
+            "key": "field_al_r_updated",
+            "label": "Расписание обновлено",
+            "name": "schedule_updated",
+            "type": "date_picker",
+            "display_format": "d.m.Y",
+            "return_format": "Y-m-d"
+        },
+        {
+            "key": "field_al_r_tab_places",
+            "label": "Посадка и остановки",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_r_board",
+            "label": "Адрес посадки",
+            "name": "boarding_address",
+            "type": "text",
+            "placeholder": "ул. Советская, 76",
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_r_drop",
+            "label": "Адрес высадки",
+            "name": "dropoff_address",
+            "type": "text",
+            "placeholder": "ул. Студенческая, 1",
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_r_board_note",
+            "label": "Описание места посадки",
+            "name": "boarding_note",
+            "type": "text",
+            "placeholder": "магазин «Яма», у входа",
+            "instructions": "Ориентир: что рядом, где именно ждать. Адрес — только улица и дом.",
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_r_drop_note",
+            "label": "Описание места высадки",
+            "name": "dropoff_note",
+            "type": "text",
+            "placeholder": "т/ц «Европа-40», арка «Сердце»",
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_r_coords",
+            "label": "Координаты посадки",
+            "name": "coords",
+            "type": "text",
+            "instructions": "Широта, долгота — для карты",
+            "placeholder": "48.5740, 39.3078"
+        },
+        {
+            "key": "field_al_r_dcoords",
+            "label": "Координаты высадки",
+            "name": "dropoff_coords",
+            "type": "text",
+            "instructions": "Широта, долгота — для ссылки на карту",
+            "placeholder": "51.7414, 36.1458"
+        },
+        {
+            "key": "field_al_r_stops",
+            "label": "Остановки",
+            "name": "stops",
+            "type": "repeater",
+            "layout": "row",
+            "button_label": "Добавить остановку",
+            "sub_fields": [
+                {
+                    "key": "field_al_r_stop_city",
+                    "label": "Город",
+                    "name": "city",
+                    "type": "text"
+                },
+                {
+                    "key": "field_al_r_stop_addr",
+                    "label": "Адрес",
+                    "name": "address",
+                    "type": "text",
+                    "instructions": "Улица и дом"
+                },
+                {
+                    "key": "field_al_r_stop_note",
+                    "label": "Описание",
+                    "name": "note",
+                    "type": "text",
+                    "instructions": "Ориентир"
+                },
+                {
+                    "key": "field_al_r_stop_time",
+                    "label": "Время",
+                    "name": "time",
+                    "type": "text"
+                },
+                {
+                    "key": "field_al_r_stop_coords",
+                    "label": "Координаты",
+                    "name": "coords",
+                    "type": "text",
+                    "placeholder": "48.5740, 39.3078"
+                }
+            ]
+        },
+        {
+            "key": "field_al_r_tab_price",
+            "label": "Цены и багаж",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_r_price",
+            "label": "Цена взрослая, ₽",
+            "name": "price_adult",
+            "type": "number",
+            "min": 0,
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_r_price_child",
+            "label": "Цена детская, ₽",
+            "name": "price_child",
+            "type": "number",
+            "min": 0,
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_r_baggage",
+            "label": "Багаж",
+            "name": "baggage",
+            "type": "text",
+            "placeholder": "1 место в цене билета",
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_r_baggage_extra",
+            "label": "Доп. багаж от, ₽",
+            "name": "extra_baggage_from",
+            "type": "number",
+            "min": 0,
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_r_pets",
+            "label": "Животное в переноске на руках",
+            "name": "pets",
+            "type": "text",
+            "default_value": "бесплатно",
+            "instructions": "Пусто — строка в ценах не выводится"
+        },
+        {
+            "key": "field_al_r_tab_text",
+            "label": "Тексты и FAQ",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_r_faq",
+            "label": "Вопросы и ответы",
+            "name": "faq",
+            "type": "repeater",
+            "layout": "block",
+            "button_label": "Добавить вопрос",
+            "sub_fields": [
+                {
+                    "key": "field_al_r_faq_q",
+                    "label": "Вопрос",
+                    "name": "question",
+                    "type": "text"
+                },
+                {
+                    "key": "field_al_r_faq_a",
+                    "label": "Ответ",
+                    "name": "answer",
+                    "type": "textarea",
+                    "rows": 3,
+                    "new_lines": "br"
+                }
+            ]
+        },
+        {
+            "key": "field_al_r_about",
+            "label": "Об автобусе (SEO-текст)",
+            "name": "about_text",
+            "type": "wysiwyg",
+            "tabs": "all",
+            "toolbar": "basic",
+            "media_upload": 0
+        },
+        {
+            "key": "field_al_r_tab_home",
+            "label": "Главная",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_r_on_home",
+            "label": "Показывать на главной",
+            "name": "show_on_home",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "В расписании и в форме брони. Порядок — поле «Порядок» справа."
+        },
+        {
+            "key": "field_al_r_home_note",
+            "label": "Подпись в расписании",
+            "name": "home_note",
+            "type": "text",
+            "instructions": "Идёт после дней недели, например «через Новый Оскол»."
+        }
+    ],
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "menu_order": 0,
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1792691110
+}

@@ -1,0 +1,174 @@
+{
+    "key": "group_al_fleet_options",
+    "title": "Автопарк и гарантии",
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "site-options"
+            }
+        ]
+    ],
+    "style": "default",
+    "fields": [
+        {
+            "key": "field_al_tab_assure",
+            "label": "Гарантии",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_assurances",
+            "label": "Плашки на первом экране",
+            "name": "assurances",
+            "type": "repeater",
+            "layout": "row",
+            "max": 3,
+            "button_label": "Добавить",
+            "instructions": "Короткие обещания под заголовком главной и страницы рейса. Подпись необязательна.",
+            "sub_fields": [
+                {
+                    "key": "field_al_assure_icon",
+                    "label": "Иконка",
+                    "name": "icon",
+                    "type": "select",
+                    "choices": {
+                        "shield": "Надёжно (щит)",
+                        "van": "Микроавтобус",
+                        "time": "Время",
+                        "direct": "Напрямую (стрелка)",
+                        "ticket": "Билет",
+                        "info": "Информация",
+                        "passport": "Паспорт",
+                        "luggage": "Багаж",
+                        "bag": "Сумка",
+                        "paw": "Животные",
+                        "child": "Ребёнок",
+                        "climate": "Кондиционер",
+                        "wifi": "Wi-Fi",
+                        "seat": "Кресло",
+                        "window": "Окно",
+                        "pin": "Посадка",
+                        "phone": "Звонок",
+                        "message": "Сообщение"
+                    },
+                    "wrapper": {
+                        "width": 20
+                    }
+                },
+                {
+                    "key": "field_al_assure_title",
+                    "label": "Заголовок",
+                    "name": "title",
+                    "type": "text"
+                },
+                {
+                    "key": "field_al_assure_text",
+                    "label": "Подпись",
+                    "name": "text",
+                    "type": "text"
+                }
+            ]
+        },
+        {
+            "key": "field_al_booking_badge",
+            "label": "Плашка в углу формы брони: заголовок",
+            "name": "booking_badge",
+            "type": "text",
+            "wrapper": {
+                "width": 40
+            }
+        },
+        {
+            "key": "field_al_booking_badge_text",
+            "label": "Плашка в углу формы брони: подпись",
+            "name": "booking_badge_text",
+            "type": "text",
+            "wrapper": {
+                "width": 60
+            }
+        },
+        {
+            "key": "field_al_tab_vehicles",
+            "label": "Автопарк",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_vehicle_notice",
+            "label": "Подсказка о замене машины",
+            "name": "vehicle_notice",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "instructions": "Показывается по значку «i» рядом с моделью на странице рейса и в форме брони."
+        },
+        {
+            "key": "field_al_vehicles",
+            "label": "Машины",
+            "name": "fleet_vehicles",
+            "type": "repeater",
+            "layout": "block",
+            "button_label": "Добавить машину",
+            "sub_fields": [
+                {
+                    "key": "field_al_v_name",
+                    "label": "Модель",
+                    "name": "name",
+                    "type": "text",
+                    "placeholder": "Mercedes-Benz Sprinter",
+                    "wrapper": {
+                        "width": 40
+                    }
+                },
+                {
+                    "key": "field_al_v_kind",
+                    "label": "Тип",
+                    "name": "kind",
+                    "type": "text",
+                    "placeholder": "Минивэн",
+                    "wrapper": {
+                        "width": 20
+                    }
+                },
+                {
+                    "key": "field_al_v_seats",
+                    "label": "Мест",
+                    "name": "seats",
+                    "type": "text",
+                    "placeholder": "8",
+                    "wrapper": {
+                        "width": 20
+                    }
+                },
+                {
+                    "key": "field_al_v_text",
+                    "label": "Описание",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_al_v_photos",
+                    "label": "Фото",
+                    "name": "photos",
+                    "type": "gallery",
+                    "return_format": "array",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "instructions": "Первое фото — обложка. Пусто — берутся файлы из темы."
+                }
+            ]
+        }
+    ],
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "menu_order": 1,
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1792691110
+}

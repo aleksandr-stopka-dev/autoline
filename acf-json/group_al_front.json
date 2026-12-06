@@ -1,0 +1,696 @@
+{
+    "key": "group_al_front",
+    "title": "Главная",
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "position": "acf_after_title",
+    "style": "default",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "fields": [
+        {
+            "key": "field_al_f_tab_hero",
+            "label": "Первый экран",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_f_hero_badge",
+            "label": "Плашка над заголовком",
+            "name": "hero_badge",
+            "type": "text"
+        },
+        {
+            "key": "field_al_f_hero_kicker",
+            "label": "Заголовок: слово перед городами",
+            "name": "hero_title_kicker",
+            "type": "text",
+            "instructions": "Например «Автобусы». Входит в H1, выводится мелко над городами"
+        },
+        {
+            "key": "field_al_f_hero_from",
+            "label": "Заголовок: откуда",
+            "name": "hero_title_from",
+            "type": "text",
+            "instructions": "До стрелки «туда и обратно»",
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_f_hero_to",
+            "label": "Заголовок: куда",
+            "name": "hero_title_to",
+            "type": "text",
+            "instructions": "После стрелки",
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_f_hero_lead",
+            "label": "Текст под заголовком",
+            "name": "hero_lead",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_al_f_hero_facts",
+            "label": "Факты",
+            "name": "hero_facts",
+            "type": "repeater",
+            "layout": "row",
+            "max": 3,
+            "button_label": "Добавить факт",
+            "sub_fields": [
+                {
+                    "key": "field_al_f_hero_fact_kind",
+                    "label": "Тип",
+                    "name": "kind",
+                    "type": "select",
+                    "choices": {
+                        "text": "Текст",
+                        "min_price": "Цена «от» — минимальная из рейсов"
+                    },
+                    "default_value": "text",
+                    "wrapper": {
+                        "width": 20
+                    }
+                },
+                {
+                    "key": "field_al_f_hero_fact_value",
+                    "label": "Значение",
+                    "name": "value",
+                    "type": "text",
+                    "placeholder": "1 багаж",
+                    "instructions": "Для цены «от» не заполняется",
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_al_f_hero_fact_kind",
+                                "operator": "!=",
+                                "value": "min_price"
+                            }
+                        ]
+                    ]
+                },
+                {
+                    "key": "field_al_f_hero_fact_label",
+                    "label": "Подпись",
+                    "name": "label",
+                    "type": "text",
+                    "placeholder": "уже в цене билета"
+                },
+                {
+                    "key": "field_al_f_hero_fact_accent",
+                    "label": "Жёлтым",
+                    "name": "accent",
+                    "type": "true_false",
+                    "ui": 1,
+                    "wrapper": {
+                        "width": 15
+                    }
+                }
+            ]
+        },
+        {
+            "key": "field_al_f_hero_msg",
+            "label": "Подпись перед мессенджерами",
+            "name": "hero_messengers_label",
+            "type": "text",
+            "placeholder": "Или напишите:"
+        },
+        {
+            "key": "field_al_f_book_title",
+            "label": "Форма: заголовок",
+            "name": "booking_title",
+            "type": "text",
+            "wrapper": {
+                "width": 33
+            }
+        },
+        {
+            "key": "field_al_f_book_note",
+            "label": "Форма: подпись справа",
+            "name": "booking_note",
+            "type": "text",
+            "wrapper": {
+                "width": 33
+            }
+        },
+        {
+            "key": "field_al_f_book_hint",
+            "label": "Форма: текст под кнопкой",
+            "name": "booking_hint",
+            "type": "text",
+            "wrapper": {
+                "width": 33
+            }
+        },
+        {
+            "key": "field_al_f_tab_trust",
+            "label": "Преимущества",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_f_trust",
+            "label": "Преимущества",
+            "name": "trust_items",
+            "type": "repeater",
+            "layout": "row",
+            "button_label": "Добавить",
+            "sub_fields": [
+                {
+                    "key": "field_al_f_trust_icon",
+                    "label": "Иконка",
+                    "name": "icon",
+                    "type": "select",
+                    "choices": {
+                        "shield": "Надёжно (щит)",
+                        "van": "Микроавтобус",
+                        "time": "Время",
+                        "direct": "Напрямую (стрелка)",
+                        "ticket": "Билет",
+                        "info": "Информация",
+                        "passport": "Паспорт",
+                        "luggage": "Багаж",
+                        "bag": "Сумка",
+                        "paw": "Животные",
+                        "child": "Ребёнок",
+                        "climate": "Кондиционер",
+                        "wifi": "Wi-Fi",
+                        "seat": "Кресло",
+                        "window": "Окно",
+                        "pin": "Посадка",
+                        "phone": "Звонок",
+                        "message": "Сообщение"
+                    },
+                    "wrapper": {
+                        "width": 20
+                    }
+                },
+                {
+                    "key": "field_al_f_trust_title",
+                    "label": "Заголовок",
+                    "name": "title",
+                    "type": "text"
+                },
+                {
+                    "key": "field_al_f_trust_text",
+                    "label": "Текст",
+                    "name": "text",
+                    "type": "text"
+                }
+            ]
+        },
+        {
+            "key": "field_al_f_tab_schedule",
+            "label": "Расписание",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_f_schedule_msg",
+            "label": "",
+            "type": "message",
+            "message": "Рейсы в таблице — из раздела «Рейсы», где включено «Показывать на главной».",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_al_f_schedule_eyebrow",
+            "label": "Надзаголовок",
+            "name": "schedule_eyebrow",
+            "type": "text",
+            "wrapper": {
+                "width": 30
+            }
+        },
+        {
+            "key": "field_al_f_schedule_title",
+            "label": "Заголовок",
+            "name": "schedule_title",
+            "type": "text",
+            "wrapper": {
+                "width": 70
+            }
+        },
+        {
+            "key": "field_al_f_schedule_link",
+            "label": "Ссылка: текст",
+            "name": "schedule_link_text",
+            "type": "text",
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_f_schedule_url",
+            "label": "Ссылка: адрес",
+            "name": "schedule_link_url",
+            "type": "text",
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_f_tab_network",
+            "label": "Схема маршрутов",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_f_net_eyebrow",
+            "label": "Надзаголовок",
+            "name": "network_eyebrow",
+            "type": "text",
+            "wrapper": {
+                "width": 30
+            }
+        },
+        {
+            "key": "field_al_f_net_title",
+            "label": "Заголовок",
+            "name": "network_title",
+            "type": "text",
+            "wrapper": {
+                "width": 70
+            }
+        },
+        {
+            "key": "field_al_f_net_lead",
+            "label": "Текст",
+            "name": "network_lead",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_al_f_net_dnr",
+            "label": "Города ДНР",
+            "name": "network_dnr",
+            "type": "textarea",
+            "rows": 6,
+            "new_lines": "",
+            "instructions": "По одному в строке",
+            "wrapper": {
+                "width": 33
+            }
+        },
+        {
+            "key": "field_al_f_net_lnr",
+            "label": "Города ЛНР",
+            "name": "network_lnr",
+            "type": "textarea",
+            "rows": 6,
+            "new_lines": "",
+            "instructions": "По одному в строке",
+            "wrapper": {
+                "width": 33
+            }
+        },
+        {
+            "key": "field_al_f_net_ru",
+            "label": "Города России",
+            "name": "network_ru",
+            "type": "textarea",
+            "rows": 6,
+            "new_lines": "",
+            "instructions": "По одному в строке",
+            "wrapper": {
+                "width": 33
+            }
+        },
+        {
+            "key": "field_al_f_net_cp_label",
+            "label": "КПП: надзаголовок",
+            "name": "network_cp_label",
+            "type": "text",
+            "wrapper": {
+                "width": 30
+            }
+        },
+        {
+            "key": "field_al_f_net_cp_title",
+            "label": "КПП: название",
+            "name": "network_cp_title",
+            "type": "text",
+            "wrapper": {
+                "width": 70
+            }
+        },
+        {
+            "key": "field_al_f_net_cp_text",
+            "label": "КПП: текст",
+            "name": "network_cp_text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_al_f_tab_border",
+            "label": "Граница",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_f_border_eyebrow",
+            "label": "Надзаголовок",
+            "name": "border_eyebrow",
+            "type": "text",
+            "wrapper": {
+                "width": 30
+            }
+        },
+        {
+            "key": "field_al_f_border_title",
+            "label": "Заголовок",
+            "name": "border_title",
+            "type": "text",
+            "wrapper": {
+                "width": 70
+            }
+        },
+        {
+            "key": "field_al_f_border_text",
+            "label": "Текст",
+            "name": "border_text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_al_f_border_btn",
+            "label": "Кнопка (звонок на первый телефон)",
+            "name": "border_button",
+            "type": "text"
+        },
+        {
+            "key": "field_al_f_border_cards",
+            "label": "Карточки",
+            "name": "border_cards",
+            "type": "repeater",
+            "layout": "row",
+            "button_label": "Добавить карточку",
+            "sub_fields": [
+                {
+                    "key": "field_al_f_border_card_icon",
+                    "label": "Иконка",
+                    "name": "icon",
+                    "type": "select",
+                    "choices": {
+                        "shield": "Надёжно (щит)",
+                        "van": "Микроавтобус",
+                        "time": "Время",
+                        "direct": "Напрямую (стрелка)",
+                        "ticket": "Билет",
+                        "info": "Информация",
+                        "passport": "Паспорт",
+                        "luggage": "Багаж",
+                        "bag": "Сумка",
+                        "paw": "Животные",
+                        "child": "Ребёнок",
+                        "climate": "Кондиционер",
+                        "wifi": "Wi-Fi",
+                        "seat": "Кресло",
+                        "window": "Окно",
+                        "pin": "Посадка",
+                        "phone": "Звонок",
+                        "message": "Сообщение"
+                    },
+                    "wrapper": {
+                        "width": 20
+                    }
+                },
+                {
+                    "key": "field_al_f_border_card_title",
+                    "label": "Заголовок",
+                    "name": "title",
+                    "type": "text"
+                },
+                {
+                    "key": "field_al_f_border_card_text",
+                    "label": "Текст",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": ""
+                }
+            ]
+        },
+        {
+            "key": "field_al_f_tab_fleet",
+            "label": "Автопарк",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_f_fleet_eyebrow",
+            "label": "Надзаголовок",
+            "name": "fleet_eyebrow",
+            "type": "text",
+            "wrapper": {
+                "width": 30
+            }
+        },
+        {
+            "key": "field_al_f_fleet_title",
+            "label": "Заголовок",
+            "name": "fleet_title",
+            "type": "text",
+            "wrapper": {
+                "width": 70
+            }
+        },
+        {
+            "key": "field_al_f_fleet_stats",
+            "label": "Цифры",
+            "name": "fleet_stats",
+            "type": "repeater",
+            "layout": "row",
+            "max": 3,
+            "button_label": "Добавить",
+            "sub_fields": [
+                {
+                    "key": "field_al_f_fleet_stat_value",
+                    "label": "Значение",
+                    "name": "value",
+                    "type": "text"
+                },
+                {
+                    "key": "field_al_f_fleet_stat_label",
+                    "label": "Подпись",
+                    "name": "label",
+                    "type": "text"
+                },
+                {
+                    "key": "field_al_f_fleet_stat_accent",
+                    "label": "Жёлтым",
+                    "name": "accent",
+                    "type": "true_false",
+                    "ui": 1,
+                    "wrapper": {
+                        "width": 15
+                    }
+                }
+            ]
+        },
+        {
+            "key": "field_al_f_fleet_text",
+            "label": "Текст",
+            "name": "fleet_text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_al_f_fleet_link",
+            "label": "Ссылка на страницу «Автопарк»: текст",
+            "name": "fleet_link_text",
+            "type": "text",
+            "instructions": "Пусто — ссылка не выводится"
+        },
+        {
+            "key": "field_al_f_fleet_features",
+            "label": "Удобства",
+            "name": "fleet_features",
+            "type": "repeater",
+            "layout": "table",
+            "button_label": "Добавить",
+            "sub_fields": [
+                {
+                    "key": "field_al_f_fleet_feature_icon",
+                    "label": "Иконка",
+                    "name": "icon",
+                    "type": "select",
+                    "choices": {
+                        "shield": "Надёжно (щит)",
+                        "van": "Микроавтобус",
+                        "time": "Время",
+                        "direct": "Напрямую (стрелка)",
+                        "ticket": "Билет",
+                        "info": "Информация",
+                        "passport": "Паспорт",
+                        "luggage": "Багаж",
+                        "bag": "Сумка",
+                        "paw": "Животные",
+                        "child": "Ребёнок",
+                        "climate": "Кондиционер",
+                        "wifi": "Wi-Fi",
+                        "seat": "Кресло",
+                        "window": "Окно",
+                        "pin": "Посадка",
+                        "phone": "Звонок",
+                        "message": "Сообщение"
+                    },
+                    "wrapper": {
+                        "width": 20
+                    }
+                },
+                {
+                    "key": "field_al_f_fleet_feature_label",
+                    "label": "Название",
+                    "name": "label",
+                    "type": "text"
+                }
+            ]
+        },
+        {
+            "key": "field_al_f_tab_how",
+            "label": "Как поехать",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_f_how_title",
+            "label": "Заголовок",
+            "name": "how_title",
+            "type": "text"
+        },
+        {
+            "key": "field_al_f_how_steps",
+            "label": "Шаги",
+            "name": "how_steps",
+            "type": "repeater",
+            "layout": "table",
+            "button_label": "Добавить шаг",
+            "sub_fields": [
+                {
+                    "key": "field_al_f_how_step_title",
+                    "label": "Заголовок",
+                    "name": "title",
+                    "type": "text"
+                },
+                {
+                    "key": "field_al_f_how_step_text",
+                    "label": "Текст",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": ""
+                }
+            ]
+        },
+        {
+            "key": "field_al_f_tab_reviews",
+            "label": "Отзывы",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_f_reviews_title",
+            "label": "Заголовок",
+            "name": "reviews_title",
+            "type": "text"
+        },
+        {
+            "key": "field_al_f_reviews_btn",
+            "label": "Кнопка «Оставить отзыв»: текст",
+            "name": "reviews_button",
+            "type": "text",
+            "instructions": "Открывает форму отзыва, отзыв уходит на почту"
+        },
+        {
+            "key": "field_al_f_tab_faq",
+            "label": "Вопросы",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_f_faq_title",
+            "label": "Заголовок",
+            "name": "faq_title",
+            "type": "text"
+        },
+        {
+            "key": "field_al_f_faq",
+            "label": "Вопросы и ответы",
+            "name": "faq",
+            "type": "repeater",
+            "layout": "block",
+            "button_label": "Добавить вопрос",
+            "sub_fields": [
+                {
+                    "key": "field_al_f_faq_q",
+                    "label": "Вопрос",
+                    "name": "question",
+                    "type": "text"
+                },
+                {
+                    "key": "field_al_f_faq_a",
+                    "label": "Ответ",
+                    "name": "answer",
+                    "type": "textarea",
+                    "rows": 3,
+                    "new_lines": "br"
+                }
+            ]
+        },
+        {
+            "key": "field_al_f_tab_cta",
+            "label": "Призыв позвонить",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_f_cta_title",
+            "label": "Заголовок",
+            "name": "cta_title",
+            "type": "text"
+        },
+        {
+            "key": "field_al_f_cta_text",
+            "label": "Текст",
+            "name": "cta_text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": ""
+        }
+    ],
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "menu_order": 0,
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1792791110
+}

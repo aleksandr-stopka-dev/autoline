@@ -1,0 +1,297 @@
+{
+    "key": "group_al_site_options",
+    "title": "Настройки сайта",
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "site-options"
+            }
+        ]
+    ],
+    "style": "default",
+    "fields": [
+        {
+            "key": "field_al_tab_contacts",
+            "label": "Контакты",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_phones",
+            "label": "Телефоны",
+            "name": "phones",
+            "type": "repeater",
+            "layout": "table",
+            "button_label": "Добавить телефон",
+            "instructions": "Первый телефон — для кнопки «Позвонить» на телефоне.",
+            "sub_fields": [
+                {
+                    "key": "field_al_phone_number",
+                    "label": "Номер",
+                    "name": "number",
+                    "type": "text",
+                    "placeholder": "+7 949 375-70-37",
+                    "required": 1
+                },
+                {
+                    "key": "field_al_phone_operator",
+                    "label": "Оператор",
+                    "name": "operator",
+                    "type": "select",
+                    "choices": {
+                        "": "Без значка",
+                        "phoenix": "Феникс",
+                        "beeline": "Билайн"
+                    },
+                    "allow_null": 0
+                }
+            ]
+        },
+        {
+            "type": "text",
+            "instructions": "Ежедневно, формат 6:00. Выводится на странице «Контакты» и в микроразметке.",
+            "placeholder": "AutolineKursk",
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_al_hours_open",
+            "label": "Диспетчер: начало работы",
+            "name": "hours_open",
+            "default_value": "6:00"
+        },
+        {
+            "type": "text",
+            "instructions": "Ежедневно, формат 6:00. Выводится на странице «Контакты» и в микроразметке.",
+            "placeholder": "AutolineKursk",
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_al_hours_close",
+            "label": "Диспетчер: конец работы",
+            "name": "hours_close",
+            "default_value": "21:00"
+        },
+        {
+            "key": "field_al_telegram",
+            "label": "Telegram",
+            "name": "telegram",
+            "type": "text",
+            "instructions": "Имя пользователя без @",
+            "placeholder": "AutolineKursk",
+            "wrapper": {
+                "width": 33
+            }
+        },
+        {
+            "key": "field_al_whatsapp",
+            "label": "WhatsApp",
+            "name": "whatsapp",
+            "type": "text",
+            "instructions": "Номер телефона",
+            "placeholder": "+7 949 375-70-37",
+            "wrapper": {
+                "width": 33
+            }
+        },
+        {
+            "key": "field_al_max",
+            "label": "MAX",
+            "name": "max",
+            "type": "url",
+            "instructions": "Ссылка на профиль или канал",
+            "wrapper": {
+                "width": 33
+            }
+        },
+        {
+            "key": "field_al_email",
+            "label": "E-mail",
+            "name": "email",
+            "type": "email"
+        },
+        {
+            "key": "field_al_booking_email",
+            "label": "Почта для заявок",
+            "name": "booking_email",
+            "type": "email",
+            "instructions": "Сюда приходят заявки на бронь. На сайте не показывается. Если пусто — используется E-mail выше."
+        },
+        {
+            "key": "field_al_tg_token",
+            "label": "Telegram-бот: токен для заявок",
+            "name": "tg_bot_token",
+            "type": "password",
+            "instructions": "Токен от @BotFather. На сайте не показывается. Если пусто — заявки в Telegram не отправляются."
+        },
+        {
+            "key": "field_al_tg_chats",
+            "label": "Telegram: получатели заявок",
+            "name": "tg_chats",
+            "type": "repeater",
+            "layout": "table",
+            "button_label": "Добавить получателя",
+            "instructions": "Каждый получатель должен нажать Start у бота. Для группы ID начинается с минуса. Если пусто — заявки в Telegram не отправляются.",
+            "sub_fields": [
+                {
+                    "key": "field_al_tg_chat_name",
+                    "label": "Кто",
+                    "name": "name",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "40"
+                    }
+                },
+                {
+                    "key": "field_al_tg_chat_id",
+                    "label": "ID чата",
+                    "name": "chat_id",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "60"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "field_al_tab_layout",
+            "label": "Шапка и подвал",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_logo",
+            "label": "Логотип",
+            "name": "logo",
+            "type": "image",
+            "return_format": "url",
+            "instructions": "Если пусто — знак и название сайта из UI-базы."
+        },
+        {
+            "key": "field_al_tagline",
+            "label": "Подпись под логотипом",
+            "name": "tagline",
+            "type": "text",
+            "placeholder": "ДНР · ЛНР ⇄ Россия с 2014 года"
+        },
+        {
+            "key": "field_al_founded",
+            "label": "Год основания",
+            "name": "founded_year",
+            "type": "number",
+            "instructions": "Для строки «© 2014–2026».",
+            "min": 1990,
+            "max": 2100
+        },
+        {
+            "key": "field_al_tab_requisites",
+            "label": "Реквизиты",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_al_carrier",
+            "label": "Перевозчик",
+            "name": "carrier_name",
+            "type": "text",
+            "instructions": "ИП / ООО, ФИО или название. Пока пусто — блок в подвале не выводится."
+        },
+        {
+            "key": "field_al_inn",
+            "label": "ИНН",
+            "name": "inn",
+            "type": "text",
+            "wrapper": {
+                "width": 33
+            }
+        },
+        {
+            "key": "field_al_ogrn",
+            "label": "ОГРН / ОГРНИП",
+            "name": "ogrn",
+            "type": "text",
+            "wrapper": {
+                "width": 33
+            }
+        },
+        {
+            "key": "field_al_license",
+            "label": "Лицензия",
+            "name": "license",
+            "type": "text",
+            "wrapper": {
+                "width": 33
+            }
+        },
+        {
+            "key": "field_al_legal_address",
+            "label": "Юридический адрес",
+            "name": "legal_address",
+            "type": "text"
+        },
+        {
+            "key": "field_al_tab_antispam",
+            "label": "Защита от спама",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_al_captcha_client",
+            "label": "SmartCaptcha: ключ клиента",
+            "name": "captcha_client_key",
+            "type": "text",
+            "instructions": "Ключ клиента из кабинета Yandex Cloud → SmartCaptcha. Пока оба ключа пусты, капча выключена, остальная защита работает."
+        },
+        {
+            "key": "field_al_captcha_server",
+            "label": "SmartCaptcha: ключ сервера",
+            "name": "captcha_server_key",
+            "type": "text",
+            "instructions": "Секретный ключ сервера оттуда же. Никому не показывать."
+        },
+        {
+            "key": "field_al_tab_analytics",
+            "label": "Аналитика",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_al_metrika_id",
+            "label": "Яндекс Метрика: номер счётчика",
+            "name": "metrika_id",
+            "type": "text",
+            "instructions": "",
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_metrika_webvisor",
+            "label": "Вебвизор и карта кликов",
+            "name": "metrika_webvisor",
+            "type": "true_false",
+            "message": "Включить вебвизор",
+            "default_value": 0,
+            "ui": 0,
+            "wrapper": {
+                "width": 50
+            }
+        }
+    ],
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "menu_order": 0,
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1796284147
+}

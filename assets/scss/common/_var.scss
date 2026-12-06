@@ -1,0 +1,82 @@
+@use 'sass:math';
+
+$bp-mobile: 860px;
+$bp-small:  600px;
+
+@mixin mobile {
+    @media (max-width: $bp-mobile) { @content; }
+}
+
+@mixin small {
+    @media (max-width: $bp-small) { @content; }
+}
+
+@function fluid($min-size, $max-size, $min-viewport: 390, $max-viewport: 1240) {
+    $slope: math.div($max-size - $min-size, $max-viewport - $min-viewport);
+    $intercept: $min-size - $slope * $min-viewport;
+
+    @return clamp(#{$min-size}px, #{$intercept}px + #{$slope * 100}vw, #{$max-size}px);
+}
+
+:root{
+    --fs-title-lg:   #{fluid(32, 52)};
+    --fs-title-md:   #{fluid(28, 40)};
+    --fs-title-sm:   #{fluid(22, 32)};
+
+    --ink:          #13161C;
+    --ink-2:        #1E222A;
+    --ink-3:        #2A2F39;
+    --yellow:       #FFC21A;
+    --yellow-600:   #E5A800;
+    --blue:         #1C57D6;
+    --blue-700:     #123E9E;
+    --green:        #3DDC84;
+    --red:          #C2331F;
+    --red-700:      #9B1C10;
+    --paper:        #F2F3EF;
+    --white:        #FFFFFF;
+    --line:         #DADCD4;
+    --line-2:       #E6E7E1;
+    --muted:        #545A64;
+
+    --disabled:      #8A8F98;
+    --on-dark:       #C9CDD4;
+    --on-dark-muted: #A9AFBA;
+    --focus-ring:    #DCE6FF;
+
+    --chip-dnr-bg:   #EEF3FF;
+    --chip-dnr:      #123E9E;
+    --chip-lnr-bg:   #E6F7EE;
+    --chip-lnr:      #145C3A;
+    --chip-ru-bg:    #FFF4D1;
+    --chip-ru:       #6B4A00;
+    --chip-error-bg: #FDE3E0;
+    --chip-error:    #9B1C10;
+
+    --font-head: 'Unbounded', sans-serif;
+    --font-text: 'Golos Text', system-ui, sans-serif;
+
+    --r-chip:   10px;
+    --r-field:  12px;
+    --r-btn-lg: 14px;
+    --r-card:   20px;
+    --r-form:   24px;
+
+    --shadow-form: 0 20px 40px rgba(19, 22, 28, 0.25);
+
+    --container: 1240px;
+    --gutter:    24px;
+    --section-y: 88px;
+
+    @include mobile {
+        --section-y: 56px;
+    }
+
+    @include small {
+        --gutter: 16px;
+    }
+}
+
+.section-padding{
+    padding: var(--section-y) 0;
+}

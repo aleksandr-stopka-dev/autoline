@@ -1,0 +1,165 @@
+
+.datepick{
+	position: relative;
+
+	&__toggle{
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		text-align: left;
+		cursor: pointer;
+		&:hover{
+			border-color: var(--ink);
+		}
+		&[aria-expanded="true"]{
+			border-color: var(--blue);
+			box-shadow: inset 0 0 0 0.5px var(--blue), 0 0 0 4px var(--focus-ring);
+		}
+	}
+
+	&__icon.icon{
+		flex: none;
+		width: 20px;
+		height: 20px;
+		stroke: var(--muted);
+		stroke-width: 2;
+	}
+
+	&__pop{
+		position: absolute;
+		z-index: 20;
+		top: calc(100% + 8px);
+		left: 0;
+		width: min(320px, calc(100vw - 48px));
+		padding: 16px;
+		border-radius: var(--r-card);
+		border: 1px solid var(--line);
+		background: var(--white);
+		box-shadow: var(--shadow-form);
+		color: var(--ink);
+		animation: datepick-in .18s ease;
+
+		&[hidden]{
+			display: none;
+		}
+	}
+
+	&__head{
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		margin-bottom: 12px;
+	}
+
+	&__month{
+		font-family: var(--font-head);
+		font-size: 16px;
+		font-weight: 700;
+		text-transform: capitalize;
+	}
+
+	&__nav{
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		border-radius: var(--r-field);
+		border: 1.5px solid var(--line);
+		background: var(--white);
+		color: var(--ink);
+		cursor: pointer;
+		.icon{
+			width: 20px;
+			height: 20px;
+			stroke-width: 2;
+		}
+		&:hover:not(:disabled){
+			border-color: var(--ink);
+		}
+		&:disabled{
+			opacity: .35;
+			cursor: default;
+		}
+	}
+
+	&__week,
+	&__grid{
+		display: grid;
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+		gap: 4px;
+	}
+
+	&__week{
+		margin-bottom: 4px;
+		span{
+			font-size: 12px;
+			font-weight: 600;
+			color: var(--muted);
+			text-align: center;
+			text-transform: uppercase;
+		}
+	}
+
+	&__day{
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		aspect-ratio: 1;
+		min-height: 38px;
+		border: 0;
+		border-radius: var(--r-chip);
+		background: transparent;
+		font-family: var(--font-text);
+		font-size: 15px;
+		font-weight: 600;
+		color: var(--ink);
+		cursor: pointer;
+		transition: background-color .15s ease;
+
+		&:hover:not(:disabled):not([aria-pressed="true"]){
+			background: var(--paper);
+		}
+
+		&.is-today{
+			box-shadow: inset 0 0 0 1.5px var(--line);
+		}
+
+		&[aria-pressed="true"]{
+			background: var(--ink);
+			color: var(--white);
+		}
+
+		&:disabled{
+			color: var(--disabled);
+			font-weight: 400;
+			text-decoration: line-through;
+			text-decoration-color: var(--line);
+			cursor: default;
+		}
+	}
+
+	&__legend{
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: 12px;
+		font-size: 13px;
+		font-weight: 500;
+		color: var(--muted);
+		&[hidden]{
+			display: none;
+		}
+	}
+}
+
+@keyframes datepick-in{
+	from{ opacity: 0; transform: translateY(-4px); }
+	to{ opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce){
+	.datepick__pop{ animation: none; }
+}

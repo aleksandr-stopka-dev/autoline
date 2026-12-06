@@ -1,0 +1,25 @@
+
+.card{
+	background: var(--white);
+	border: 1px solid var(--line);
+	border-radius: var(--r-card);
+	padding: 22px;
+
+	&--dark{
+		background: var(--ink);
+		border-color: var(--ink);
+		color: var(--white);
+	}
+
+}
+
+.icon{
+	width: 24px;
+	height: 24px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	flex-shrink: 0;
+}

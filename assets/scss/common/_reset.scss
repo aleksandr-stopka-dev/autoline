@@ -1,0 +1,76 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body, h1, h2, h3, h4, h5, h6, p, ul, ol, li, figure, figcaption, blockquote, dl, dd {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h, 72px) + 16px);
+    scrollbar-gutter: stable;
+    font-size: 100%;
+}
+
+body {
+    width: 100%;
+}
+
+ul {
+    list-style: none;
+}
+
+ol {
+    padding-left: 1.5em;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    touch-action: manipulation;
+    display: inline-block;
+    padding: 0;
+    margin: 0;
+}
+
+img, picture {
+    max-width: 100%;
+    min-width: 0;
+    display: block;
+}
+
+input, button, textarea, select {
+    font: inherit;
+    background-color: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+}
+
+input, textarea{
+    &::placeholder{
+        color: inherit;
+    }
+}
+
+input, textarea, button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    color: inherit;
+}
+
+svg{
+    flex-shrink: 0;
+}

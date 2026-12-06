@@ -1,0 +1,103 @@
+{
+    "key": "group_al_city",
+    "title": "Город",
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "city"
+            }
+        ]
+    ],
+    "position": "acf_after_title",
+    "style": "default",
+    "fields": [
+        {
+            "key": "field_al_c_from",
+            "label": "«Из» — как пишется",
+            "name": "name_from",
+            "type": "text",
+            "required": 1,
+            "placeholder": "из Луганска",
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_c_to",
+            "label": "«В» — как пишется",
+            "name": "name_to",
+            "type": "text",
+            "required": 1,
+            "placeholder": "в Луганск",
+            "wrapper": {
+                "width": 50
+            }
+        },
+        {
+            "key": "field_al_c_slug_from",
+            "label": "Адрес страницы «из»",
+            "name": "slug_from",
+            "type": "text",
+            "required": 1,
+            "placeholder": "iz-luganska",
+            "instructions": "Латиница и дефис, начинается с iz-, v-, vo- или so-",
+            "wrapper": {
+                "width": 50
+            },
+            "pattern": "[a-z0-9-]+"
+        },
+        {
+            "key": "field_al_c_slug_to",
+            "label": "Адрес страницы «в»",
+            "name": "slug_to",
+            "type": "text",
+            "required": 1,
+            "placeholder": "v-lugansk",
+            "wrapper": {
+                "width": 50
+            },
+            "pattern": "[a-z0-9-]+"
+        },
+        {
+            "key": "field_al_c_region",
+            "label": "Регион",
+            "name": "region",
+            "type": "select",
+            "choices": {
+                "dnr": "ДНР",
+                "lnr": "ЛНР",
+                "ru": "Россия"
+            },
+            "allow_null": 1,
+            "wrapper": {
+                "width": 30
+            }
+        },
+        {
+            "key": "field_al_c_text_from",
+            "label": "Текст на странице «из»",
+            "name": "text_from",
+            "type": "wysiwyg",
+            "media_upload": 0,
+            "toolbar": "basic",
+            "instructions": "Пусто — блок не выводится"
+        },
+        {
+            "key": "field_al_c_text_to",
+            "label": "Текст на странице «в»",
+            "name": "text_to",
+            "type": "wysiwyg",
+            "media_upload": 0,
+            "toolbar": "basic",
+            "instructions": "Пусто — блок не выводится"
+        }
+    ],
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "menu_order": 0,
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1792691110
+}

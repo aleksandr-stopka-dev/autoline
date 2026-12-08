@@ -41,18 +41,22 @@
 	&--primary{
 		background: var(--yellow);
 		color: var(--ink);
-		&:hover{
-			background: var(--yellow-600);
-			color: var(--ink);
+		@include hover{
+			&:hover{
+				background: var(--yellow-600);
+				color: var(--ink);
+			}
 		}
 	}
 
 	&--dark{
 		background: var(--ink);
 		color: var(--white);
-		&:hover{
-			background: var(--ink-2);
-			color: var(--white);
+		@include hover{
+			&:hover{
+				background: var(--ink-2);
+				color: var(--white);
+			}
 		}
 	}
 
@@ -60,9 +64,11 @@
 		background: var(--white);
 		color: var(--ink);
 		border: 1.5px solid var(--ink);
-		&:hover{
-			background: var(--paper);
-			color: var(--ink);
+		@include hover{
+			&:hover{
+				background: var(--paper);
+				color: var(--ink);
+			}
 		}
 	}
 
@@ -171,8 +177,10 @@
 	font-size: 15px;
 	cursor: pointer;
 	transition: border-color .15s ease;
-	&:hover{
-		border-color: var(--ink);
+	@include hover{
+		&:hover{
+			border-color: var(--ink);
+		}
 	}
 	&:focus-visible{
 		outline: 2px solid var(--blue);

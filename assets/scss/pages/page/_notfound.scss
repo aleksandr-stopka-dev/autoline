@@ -15,27 +15,59 @@
 
 	&__wrap{
 		position: relative;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 20px;
-		padding-top: 96px;
-		padding-bottom: 112px;
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		align-items: center;
+		gap: 56px;
+		padding-top: 72px;
+		padding-bottom: 88px;
+		@media (max-width: 1040px){
+			grid-template-columns: minmax(0, 1fr);
+			gap: 32px;
+		}
 		@include mobile{
-			gap: 16px;
-			padding-top: 48px;
+			padding-top: 32px;
 			padding-bottom: 56px;
 		}
 	}
 
+	&__intro{
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 20px;
+		@media (max-width: 1040px){
+			align-items: center;
+			text-align: center;
+		}
+		@include mobile{
+			gap: 16px;
+		}
+	}
+
 	&__code{
+		display: flex;
+		align-items: center;
+		gap: 0.06em;
+		margin: 0;
 		font-family: var(--font-head);
-		font-weight: 700;
-		font-size: fluid(56, 112);
-		line-height: 1;
-		letter-spacing: -0.02em;
+		font-weight: 800;
+		font-size: fluid(80, 144);
+		line-height: 0.9;
+		letter-spacing: -0.04em;
 		color: var(--ink);
-		text-shadow: 3px 3px 0 var(--yellow);
+		text-shadow: 5px 5px 0 var(--yellow);
+		@include mobile{
+			font-size: min(21vw, 96px);
+			text-shadow: 3px 3px 0 var(--yellow);
+		}
+	}
+
+	&__wheel{
+		flex: none;
+		width: 0.82em;
+		height: 0.82em;
+		animation: notfound-spin 6s linear infinite;
 	}
 
 	&__title{
@@ -46,15 +78,22 @@
 		line-height: 1.1;
 		letter-spacing: -0.015em;
 		text-wrap: balance;
+		@include small{
+			font-size: min(6vw, 28px);
+			white-space: nowrap;
+		}
 	}
 
 	&__lead{
 		margin: 0;
-		max-width: 540px;
+		max-width: 500px;
 		font-size: 18px;
 		line-height: 1.55;
 		color: var(--muted);
 		text-wrap: pretty;
+		@media (max-width: 1040px){
+			text-wrap: balance;
+		}
 		@include mobile{
 			font-size: 16px;
 		}
@@ -64,10 +103,59 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 12px;
-		margin-top: 12px;
+		margin-top: 8px;
+		@media (max-width: 1040px){
+			justify-content: center;
+		}
 		@include small{
 			flex-direction: column;
 			align-self: stretch;
 		}
 	}
+
+	&__finder{
+		min-width: 0;
+		color: var(--ink);
+
+		.picker{
+			grid-template-columns: minmax(0, 1fr);
+			box-shadow: 0 20px 40px rgba(19, 22, 28, 0.1);
+		}
+
+		.picker .booking__badge{
+			border-radius: 0 calc(var(--r-form) - 1px) 0 var(--r-btn-lg);
+		}
+
+		.picker__form{
+			padding: 28px;
+			@include mobile{
+				padding: 16px;
+			}
+		}
+
+		.picker__result{
+			gap: 20px;
+			padding: 24px 28px;
+			border-radius: 0 0 calc(var(--r-form) - 1px) calc(var(--r-form) - 1px);
+			background: var(--ink-2);
+			color: var(--white);
+			@include mobile{
+				padding: 20px 18px;
+			}
+		}
+
+		.picker__addr{
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce){
+		&__wheel{
+			animation: none;
+		}
+	}
+}
+
+@keyframes notfound-spin{
+	to{ transform: rotate(360deg); }
 }

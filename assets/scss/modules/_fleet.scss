@@ -196,8 +196,10 @@
 		white-space: nowrap;
 	}
 
-	a.vehicle-line__name:hover{
-		color: var(--yellow);
+	@include hover{
+		a.vehicle-line__name:hover{
+			color: var(--yellow);
+		}
 	}
 
 	&--compact{
@@ -217,8 +219,10 @@
 			font-size: 14px;
 			font-weight: 600;
 		}
-		a.vehicle-line__name:hover{
-			color: var(--blue);
+		@include hover{
+			a.vehicle-line__name:hover{
+				color: var(--blue);
+			}
 		}
 		.info-tip__pop{
 			bottom: auto;
@@ -258,11 +262,19 @@
 			stroke: currentColor;
 			stroke-width: 2;
 		}
-		&:hover,
+		@include hover{
+			&:hover{
+				color: var(--yellow);
+			}
+		}
 		&[aria-expanded="true"]{
 			color: var(--yellow);
 		}
-		.vehicle-line--compact &:hover,
+		@include hover{
+			.vehicle-line--compact &:hover{
+				color: var(--blue);
+			}
+		}
 		.vehicle-line--compact &[aria-expanded="true"]{
 			color: var(--blue);
 		}
@@ -304,7 +316,13 @@
 		margin-left: auto;
 	}
 
-	&:hover .info-tip__pop,
+	@include hover{
+		&:hover .info-tip__pop{
+			visibility: visible;
+			opacity: 1;
+			transform: none;
+		}
+	}
 	&:focus-within .info-tip__pop,
 	&__btn[aria-expanded="true"] + &__pop{
 		visibility: visible;
@@ -443,8 +461,10 @@
 		&.is-active{
 			border-color: var(--yellow);
 		}
-		&:hover{
-			border-color: var(--yellow-600);
+		@include hover{
+			&:hover{
+				border-color: var(--yellow-600);
+			}
 		}
 	}
 
@@ -537,8 +557,10 @@
 		font-weight: 600;
 		font-size: 14px;
 		text-decoration: none;
-		&:hover{
-			border-color: var(--ink);
+		@include hover{
+			&:hover{
+				border-color: var(--ink);
+			}
 		}
 	}
 
@@ -561,9 +583,11 @@
 	font-size: 16px;
 	color: var(--yellow);
 	text-decoration: none;
-	&:hover{
-		text-decoration: underline;
-		text-underline-offset: 4px;
+	@include hover{
+		&:hover{
+			text-decoration: underline;
+			text-underline-offset: 4px;
+		}
 	}
 }
 

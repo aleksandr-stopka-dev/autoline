@@ -38,8 +38,10 @@
 		a{
 			color: var(--white);
 			text-decoration: none;
-			&:hover{
-				color: var(--yellow);
+			@include hover{
+				&:hover{
+					color: var(--yellow);
+				}
 			}
 		}
 		.current-menu-item > a{
@@ -69,8 +71,10 @@
 		line-height: 1.25;
 		text-decoration: none;
 		white-space: nowrap;
-		&:hover{
-			color: var(--yellow);
+		@include hover{
+			&:hover{
+				color: var(--yellow);
+			}
 		}
 		img{
 			width: 20px;
@@ -96,9 +100,11 @@
 		background: var(--yellow);
 		color: var(--ink);
 		cursor: pointer;
-		&:hover{
-			background: var(--yellow-600);
-			color: var(--ink);
+		@include hover{
+			&:hover{
+				background: var(--yellow-600);
+				color: var(--ink);
+			}
 		}
 		&[aria-expanded="true"]{
 			background: var(--yellow-600);
@@ -302,9 +308,11 @@
 	font-weight: 600;
 	font-size: 14px;
 	text-decoration: none;
-	&:hover{
-		color: var(--white);
-		border-color: var(--on-dark-muted);
+	@include hover{
+		&:hover{
+			color: var(--white);
+			border-color: var(--on-dark-muted);
+		}
 	}
 	.icon{
 		width: 18px;

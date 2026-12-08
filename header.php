@@ -43,7 +43,7 @@
 						</div>
 					<?php endif; ?>
 
-					<a class="btn btn--sm btn--primary header__book" href="<?php echo esc_url( home_url( '/' ) ); ?>">Забронировать</a>
+					<a class="btn btn--sm btn--primary header__book" href="<?php echo esc_url( get_post_type_archive_link( 'route' ) ); ?>">Забронировать</a>
 
 					<?php if ( $phones ) : ?>
 						<div class="header__call">
@@ -94,7 +94,7 @@
 					</div>
 				<?php endif; ?>
 
-				<a class="btn btn--lg btn--primary btn--block" href="<?php echo esc_url( home_url( '/' ) ); ?>" data-menu-close>Забронировать</a>
+				<a class="btn btn--lg btn--primary btn--block" href="<?php echo esc_url( get_post_type_archive_link( 'route' ) ); ?>" data-menu-close>Забронировать</a>
 			</div>
 		</div>
 	</header>

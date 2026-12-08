@@ -626,7 +626,7 @@
             "label": "Кнопка «Оставить отзыв»: текст",
             "name": "reviews_button",
             "type": "text",
-            "instructions": "Открывает форму отзыва, отзыв уходит на почту"
+            "instructions": "Ведёт на отзывы в Яндекс Картах"
         },
         {
             "key": "field_al_f_tab_faq",
@@ -692,5 +692,5 @@
     "menu_order": 0,
     "active": true,
     "show_in_rest": 0,
-    "modified": 1792791110
+    "modified": 1796731000
 }

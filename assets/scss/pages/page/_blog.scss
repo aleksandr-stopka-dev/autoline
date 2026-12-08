@@ -66,14 +66,16 @@
 	border: 1px solid var(--line);
 	background: var(--white);
 	transition: border-color .2s ease, box-shadow .2s ease;
-	&:hover{
-		border-color: var(--ink);
-		box-shadow: 0 12px 28px -20px rgba(19, 22, 28, .4);
-		.post-card__link{
-			color: var(--blue);
-		}
-		.post-card__more .icon{
-			transform: translateX(4px);
+	@include hover{
+		&:hover{
+			border-color: var(--ink);
+			box-shadow: 0 12px 28px -20px rgba(19, 22, 28, .4);
+			.post-card__link{
+				color: var(--blue);
+			}
+			.post-card__more .icon{
+				transform: translateX(4px);
+			}
 		}
 	}
 	&:has(.post-card__link:focus-visible){
@@ -179,12 +181,35 @@
 	}
 
 	&__form{
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		gap: 16px;
 		padding: 32px;
 		@include mobile{
 			padding: 22px 18px;
+		}
+	}
+
+	.booking__badge{
+		position: absolute;
+		top: 0;
+		right: 0;
+		float: none;
+		margin: 0;
+		border-radius: 0 0 0 var(--r-btn-lg);
+		@media (max-width: 1024px){
+			border-radius: 0 calc(var(--r-form) - 1px) 0 var(--r-btn-lg);
+		}
+	}
+
+	.booking__badge + &__title{
+		display: flex;
+		align-items: center;
+		min-height: 40px;
+		padding-right: 128px;
+		@include mobile{
+			padding-right: 108px;
 		}
 	}
 
@@ -203,23 +228,23 @@
 	}
 
 	&__quick{
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 8px;
 		margin-top: auto;
 	}
 
 	&__quick-label{
-		width: 100%;
+		grid-column: 1 / -1;
 		font-size: 13px;
 		font-weight: 600;
 		color: var(--muted);
 	}
 
 	&__chip{
-		min-height: 40px;
-		padding: 8px 12px;
+		min-width: 0;
+		min-height: 44px;
+		padding: 8px 10px;
 		border: 1px solid var(--line);
 		border-radius: var(--r-chip);
 		background: var(--paper);
@@ -229,8 +254,14 @@
 		font-weight: 600;
 		cursor: pointer;
 		transition: border-color .15s ease, background-color .15s ease;
-		&:hover{
-			border-color: var(--ink);
+		@include small{
+			padding: 8px 4px;
+			font-size: 13px;
+		}
+		@include hover{
+			&:hover{
+				border-color: var(--ink);
+			}
 		}
 		&.is-active{
 			background: var(--ink);
@@ -525,8 +556,10 @@
 		text-decoration: none;
 	}
 
-	a.trip__city:hover{
-		color: var(--blue);
+	@include hover{
+		a.trip__city:hover{
+			color: var(--blue);
+		}
 	}
 
 	&__addr{
@@ -662,8 +695,10 @@
 			font-weight: 600;
 			line-height: 1.35;
 			text-decoration: none;
-			&:hover{
-				color: var(--blue);
+			@include hover{
+				&:hover{
+					color: var(--blue);
+				}
 			}
 		}
 	}
@@ -731,8 +766,10 @@
 				text-decoration: underline;
 				text-decoration-color: var(--line);
 				text-underline-offset: 4px;
-				&:hover{
-					color: var(--blue);
+				@include hover{
+					&:hover{
+						color: var(--blue);
+					}
 				}
 			}
 		}

@@ -44,9 +44,11 @@
 		border-radius: var(--r-field);
 		background: var(--ink-2);
 		color: var(--white);
-		&:hover{
-			background: var(--ink-3);
-			color: var(--white);
+		@include hover{
+			&:hover{
+				background: var(--ink-3);
+				color: var(--white);
+			}
 		}
 		.icon{
 			width: 20px;
@@ -76,8 +78,10 @@
 		color: var(--white);
 		font-weight: 600;
 		text-decoration: none;
-		&:hover{
-			color: var(--yellow);
+		@include hover{
+			&:hover{
+				color: var(--yellow);
+			}
 		}
 		img{
 			width: 20px;
@@ -97,8 +101,13 @@
 		text-decoration: underline;
 		text-underline-offset: 2px;
 		overflow-wrap: anywhere;
-		&:hover{
-			color: var(--white);
+		@include hover{
+			&:hover{
+				color: var(--white);
+			}
+		}
+		@include small{
+			margin-top: -9px;
 		}
 	}
 
@@ -112,8 +121,10 @@
 			color: var(--on-dark);
 			text-decoration: underline;
 			text-underline-offset: 2px;
-			&:hover{
-				color: var(--white);
+			@include hover{
+				&:hover{
+					color: var(--white);
+				}
 			}
 			@media (pointer: coarse){
 				min-height: 44px;
@@ -151,7 +162,12 @@
 		text-decoration-color: var(--ink-3);
 		text-underline-offset: 3px;
 		transition: color .15s ease, text-decoration-color .15s ease;
-		&:hover,
+		@include hover{
+			&:hover{
+				color: var(--white);
+				text-decoration-color: currentColor;
+			}
+		}
 		&[aria-expanded="true"]{
 			color: var(--white);
 			text-decoration-color: currentColor;
@@ -164,9 +180,11 @@
 		text-decoration-color: var(--ink-3);
 		text-underline-offset: 3px;
 		transition: color .15s ease, text-decoration-color .15s ease;
-		&:hover{
-			color: var(--white);
-			text-decoration-color: currentColor;
+		@include hover{
+			&:hover{
+				color: var(--white);
+				text-decoration-color: currentColor;
+			}
 		}
 	}
 
@@ -221,9 +239,11 @@
 		background: var(--paper);
 		color: var(--ink);
 		text-decoration: none;
-		&:hover{
-			color: var(--ink);
-			background: var(--line);
+		@include hover{
+			&:hover{
+				color: var(--ink);
+				background: var(--line);
+			}
 		}
 	}
 
@@ -360,8 +380,10 @@
 		visibility: hidden;
 		transform: translateY(calc(100% + 48px + env(safe-area-inset-bottom)));
 		transition: transform .5s cubic-bezier(.34, 1.35, .5, 1), visibility 0s linear .5s, background-color .15s ease;
-		&:hover{
-			background: var(--yellow-600);
+		@include hover{
+			&:hover{
+				background: var(--yellow-600);
+			}
 		}
 		&:focus-visible{
 			outline: 2px solid var(--blue);

@@ -9,8 +9,10 @@
 		gap: 10px;
 		text-align: left;
 		cursor: pointer;
-		&:hover{
-			border-color: var(--ink);
+		@include hover{
+			&:hover{
+				border-color: var(--ink);
+			}
 		}
 		&[aria-expanded="true"]{
 			border-color: var(--blue);
@@ -76,8 +78,10 @@
 			height: 20px;
 			stroke-width: 2;
 		}
-		&:hover:not(:disabled){
-			border-color: var(--ink);
+		@include hover{
+			&:hover:not(:disabled){
+				border-color: var(--ink);
+			}
 		}
 		&:disabled{
 			opacity: .35;
@@ -119,8 +123,10 @@
 		cursor: pointer;
 		transition: background-color .15s ease;
 
-		&:hover:not(:disabled):not([aria-pressed="true"]){
-			background: var(--paper);
+		@include hover{
+			&:hover:not(:disabled):not([aria-pressed="true"]){
+				background: var(--paper);
+			}
 		}
 
 		&.is-today{

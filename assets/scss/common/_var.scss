@@ -11,6 +11,10 @@ $bp-small:  600px;
     @media (max-width: $bp-small) { @content; }
 }
 
+@mixin hover {
+    @media (any-hover: hover) { @content; }
+}
+
 @function fluid($min-size, $max-size, $min-viewport: 390, $max-viewport: 1240) {
     $slope: math.div($max-size - $min-size, $max-viewport - $min-viewport);
     $intercept: $min-size - $slope * $min-viewport;

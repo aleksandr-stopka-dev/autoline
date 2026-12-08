@@ -59,8 +59,10 @@ p, li, dd, blockquote, figcaption{
 .link,
 .page__body a{
 	color: var(--blue);
-	&:hover{
-		color: var(--blue-700);
+	@include hover{
+		&:hover{
+			color: var(--blue-700);
+		}
 	}
 }
 

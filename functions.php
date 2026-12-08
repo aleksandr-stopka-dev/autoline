@@ -12,7 +12,7 @@ require_once( __DIR__ . '/inc/cpt-route.php');
 require_once( __DIR__ . '/inc/fleet.php');
 require_once( __DIR__ . '/inc/cpt-city.php');
 require_once( __DIR__ . '/inc/antispam.php');
-require_once( __DIR__ . '/inc/review-form.php');
+require_once( __DIR__ . '/inc/reviews.php');
 require_once( __DIR__ . '/inc/booking.php');
 require_once( __DIR__ . '/inc/thanks.php');
 require_once( __DIR__ . '/inc/acf-fields-front.php');

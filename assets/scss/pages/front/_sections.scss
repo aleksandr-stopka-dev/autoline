@@ -199,8 +199,10 @@
 		font-size: 18px;
 		color: var(--ink);
 		text-decoration: none;
-		&:hover{
-			color: var(--blue);
+		@include hover{
+			&:hover{
+				color: var(--blue);
+			}
 		}
 		@include mobile{
 			font-size: 16px;
@@ -1003,8 +1005,10 @@
 		color: var(--white);
 		text-decoration: none;
 		transition: background-color .15s ease, color .15s ease;
-		&:hover{
-			color: var(--yellow);
+		@include hover{
+			&:hover{
+				color: var(--yellow);
+			}
 		}
 		img{
 			flex: none;
@@ -1015,9 +1019,11 @@
 		&--outline{
 			background: rgba(255, 255, 255, 0.35);
 			color: var(--ink);
-			&:hover{
-				background: var(--ink);
-				color: var(--yellow);
+			@include hover{
+				&:hover{
+					background: var(--ink);
+					color: var(--yellow);
+				}
 			}
 		}
 	}
@@ -1063,9 +1069,11 @@
 			background: var(--ink);
 			color: var(--yellow);
 		}
-		.cta__phone--outline:hover &{
-			background: var(--yellow);
-			color: var(--ink);
+		@include hover{
+			.cta__phone--outline:hover &{
+				background: var(--yellow);
+				color: var(--ink);
+			}
 		}
 	}
 }

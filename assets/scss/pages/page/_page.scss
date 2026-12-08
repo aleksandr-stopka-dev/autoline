@@ -66,7 +66,11 @@
 				line-height: 1.55;
 				color: var(--muted);
 			}
-			&:hover,
+			@include hover{
+				&:hover{
+					color: var(--blue);
+				}
+			}
 			&.is-current{
 				color: var(--blue);
 			}
@@ -119,8 +123,10 @@
 		font-size: 17px;
 		text-decoration: none;
 		white-space: nowrap;
-		&:hover{
-			color: var(--yellow);
+		@include hover{
+			&:hover{
+				color: var(--yellow);
+			}
 		}
 	}
 
@@ -345,9 +351,11 @@
 		color: var(--white);
 		text-decoration: none;
 		transition: border-color .15s ease;
-		&:hover{
-			color: var(--white);
-			border-color: var(--yellow);
+		@include hover{
+			&:hover{
+				color: var(--white);
+				border-color: var(--yellow);
+			}
 		}
 		img{
 			flex: none;
@@ -499,8 +507,10 @@
 		text-align: left;
 		text-wrap: balance;
 		cursor: pointer;
-		&:hover .contacts__copy-icon{
-			color: var(--yellow);
+		@include hover{
+			&:hover .contacts__copy-icon{
+				color: var(--yellow);
+			}
 		}
 		&:focus-visible{
 			outline: 2px solid var(--yellow);
@@ -730,15 +740,19 @@
 
 	&__map{
 		color: var(--blue);
-		&:hover{
-			color: var(--blue-700);
+		@include hover{
+			&:hover{
+				color: var(--blue-700);
+			}
 		}
 	}
 
 	&__hub{
 		color: var(--ink);
-		&:hover{
-			color: var(--blue);
+		@include hover{
+			&:hover{
+				color: var(--blue);
+			}
 		}
 	}
 

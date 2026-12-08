@@ -306,9 +306,11 @@
 			padding: 0 6px;
 			font-size: 13px;
 		}
-		&:hover{
-			border-color: var(--ink);
-			background: var(--paper);
+		@include hover{
+			&:hover{
+				border-color: var(--ink);
+				background: var(--paper);
+			}
 		}
 		&:focus-visible{
 			outline: 2px solid var(--blue);
@@ -378,8 +380,10 @@
 		cursor: pointer;
 		white-space: nowrap;
 		transition: border-color .15s ease, background-color .15s ease, color .15s ease;
-		&:hover{
-			border-color: var(--ink);
+		@include hover{
+			&:hover{
+				border-color: var(--ink);
+			}
 		}
 		&:focus-visible{
 			outline: 2px solid var(--blue);
@@ -495,28 +499,36 @@
 	background: var(--white);
 	position: relative;
 	transition: border-color .15s ease, box-shadow .2s ease, transform .2s ease;
-	&:hover,
+	@include hover{
+		&:hover{
+			z-index: 3;
+		}
+	}
 	&:focus-within{
 		z-index: 3;
 	}
 	&[hidden]{
 		display: none;
 	}
-	&:hover{
-		border-color: var(--ink);
-		box-shadow: 0 16px 32px rgba(19, 22, 28, 0.1);
-		transform: translateY(-2px);
-		@media (prefers-reduced-motion: reduce){
-			transform: none;
+	@include hover{
+		&:hover{
+			border-color: var(--ink);
+			box-shadow: 0 16px 32px rgba(19, 22, 28, 0.1);
+			transform: translateY(-2px);
+			@media (prefers-reduced-motion: reduce){
+				transform: none;
+			}
 		}
 	}
 	@include mobile{
 		gap: 16px;
 		padding: 18px;
-		&:hover{
-			transform: none;
-			box-shadow: none;
-			border-color: var(--line);
+		@include hover{
+			&:hover{
+				transform: none;
+				box-shadow: none;
+				border-color: var(--line);
+			}
 		}
 	}
 
@@ -666,16 +678,20 @@
 	}
 
 	&__link{
-		&:hover{
-			text-decoration: underline;
+		@include hover{
+			&:hover{
+				text-decoration: underline;
+			}
 		}
 	}
 
 	&__back{
 		color: var(--muted);
 		white-space: nowrap;
-		&:hover{
-			color: var(--ink);
+		@include hover{
+			&:hover{
+				color: var(--ink);
+			}
 		}
 	}
 
@@ -851,9 +867,11 @@
 		color: var(--white);
 		text-decoration: none;
 		transition: border-color .15s ease;
-		&:hover{
-			border-color: var(--yellow);
-			color: var(--white);
+		@include hover{
+			&:hover{
+				border-color: var(--yellow);
+				color: var(--white);
+			}
 		}
 		> span{
 			display: flex;
@@ -951,10 +969,12 @@
 	background: transparent;
 	color: var(--white);
 	border: 1.5px solid var(--on-dark-muted);
-	&:hover{
-		background: var(--ink-2);
-		border-color: var(--white);
-		color: var(--white);
+	@include hover{
+		&:hover{
+			background: var(--ink-2);
+			border-color: var(--white);
+			color: var(--white);
+		}
 	}
 }
 

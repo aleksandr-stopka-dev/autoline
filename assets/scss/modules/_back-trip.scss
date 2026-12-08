@@ -11,7 +11,19 @@
 	color: var(--white);
 	text-decoration: none;
 	transition: border-color .3s ease;
-	&:hover,
+	@include hover{
+		&:hover{
+			color: var(--white);
+			border-color: var(--yellow);
+			.back-trip__go{
+				background: var(--yellow);
+				color: var(--ink);
+				.icon{
+					transform: translate3d(1px, 0, 0);
+				}
+			}
+		}
+	}
 	&:focus-visible{
 		color: var(--white);
 		border-color: var(--yellow);

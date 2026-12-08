@@ -28,7 +28,7 @@ $street  = fn($v) => preg_replace( '/((?:^|\s)(?:ул|пр|пл|пер|б-р|ш)
 			<span class="dcard__street"><?php echo esc_html( $street( $route['fromStreet'] ?: $route['from'] ) ); ?></span>
 		</div>
 		<div class="dcard__line">
-			<svg width="100%" aria-hidden="true" focusable="false" height="12" viewBox="0 0 120 12" preserveAspectRatio="none"><circle cx="6" cy="6" r="4" fill="none" stroke="#13161C" stroke-width="2"/><path d="M12 6h96" stroke="#13161C" stroke-width="2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><circle cx="114" cy="6" r="4" fill="#13161C"/></svg>
+			<svg width="100%" aria-hidden="true" focusable="false" height="12"><circle cx="6" cy="6" r="4" fill="none" stroke="#13161C" stroke-width="2"/><line x1="24" y1="6" x2="100%" y2="6" transform="translate(-12 0)" stroke="#13161C" stroke-width="2" stroke-dasharray="4 4"/><circle transform="translate(-6 0)" cx="100%" cy="6" r="4" fill="#13161C"/></svg>
 			<?php if ( $route['dur'] ) : ?><span class="dcard__dur"><?php echo esc_html( $route['dur'] ); ?></span><?php endif; ?>
 		</div>
 		<div class="dcard__point dcard__point--end">

@@ -13,7 +13,7 @@ $button = autoline_home_text('reviews_button');
 		<div class="section-head section-head--row">
 			<?php if ( $title ) : ?><h2 class="h2"><?php echo esc_html( $title ); ?></h2><?php endif; ?>
 			<?php if ( $button ) : ?>
-				<button class="btn btn--sm btn--outline reviews__btn reviews__btn--head" type="button" data-review-open aria-haspopup="dialog"><?php echo esc_html( $button ); ?></button>
+				<a class="btn btn--sm btn--outline reviews__btn reviews__btn--head" href="<?php echo esc_url( AUTOLINE_REVIEWS_URL ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $button ); ?></a>
 			<?php endif; ?>
 		</div>
 
@@ -32,39 +32,8 @@ $button = autoline_home_text('reviews_button');
 
 		<?php if ( $button ) : ?>
 			<div class="reviews__more">
-				<button class="btn btn--sm btn--outline reviews__btn" type="button" data-review-open aria-haspopup="dialog"><?php echo esc_html( $button ); ?></button>
+				<a class="btn btn--sm btn--outline reviews__btn" href="<?php echo esc_url( AUTOLINE_REVIEWS_URL ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $button ); ?></a>
 			</div>
 		<?php endif; ?>
 	</div>
-
-	<?php if ( $button ) : ?>
-		<dialog class="review-dialog" tabindex="-1" aria-labelledby="review-dialog-title" data-review-dialog>
-			<form class="review-form" action="<?php echo esc_url( admin_url('admin-post.php') ); ?>" method="post" novalidate data-review-form>
-				<div class="review-form__head">
-					<h2 class="review-form__title" id="review-dialog-title">Ваш отзыв</h2>
-					<button class="review-form__close" type="button" data-review-close aria-label="Закрыть"><?php echo autoline_icon('close', '', 20); ?></button>
-				</div>
-
-				<label class="field" data-field="name">Имя
-					<input class="field__input" type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required>
-					<span class="field__error" hidden></span>
-				</label>
-				<label class="field">Направление
-					<input class="field__input" type="text" name="route_text" placeholder="Например, Луганск → Курск">
-				</label>
-				<label class="field" data-field="text">Отзыв
-					<textarea class="field__input" name="text" rows="5" placeholder="Как прошла поездка?" required></textarea>
-					<span class="field__error" hidden></span>
-				</label>
-
-				<?php autoline_antispam_fields(); ?>
-				<?php autoline_consent_field(); ?>
-				<input type="hidden" name="action" value="autoline_review">
-				<?php wp_nonce_field('autoline_review', '_al_review_nonce', false); ?>
-
-				<button class="btn btn--lg btn--primary btn--block" type="submit">Отправить отзыв</button>
-				<p class="review-form__status" role="status" aria-live="polite" hidden></p>
-			</form>
-		</dialog>
-	<?php endif; ?>
 </section>

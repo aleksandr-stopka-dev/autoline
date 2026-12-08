@@ -145,6 +145,9 @@
 		grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
 		gap: 12px;
 		max-width: 580px;
+		@media (max-width: 1007px){
+			max-width: none;
+		}
 		@include mobile{
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: 8px;
@@ -338,9 +341,11 @@
 		.messenger-link{
 			color: var(--ink);
 			border-color: var(--line);
-			&:hover{
-				border-color: var(--muted);
-				color: var(--ink);
+			@include hover{
+				&:hover{
+					border-color: var(--muted);
+					color: var(--ink);
+				}
 			}
 		}
 	}
@@ -439,8 +444,10 @@
 		color: var(--ink);
 		cursor: pointer;
 		transition: background-color .15s ease;
-		&:hover:not(:disabled){
-			background: var(--line);
+		@include hover{
+			&:hover:not(:disabled){
+				background: var(--line);
+			}
 		}
 		&:focus-visible{
 			outline: 2px solid var(--blue);
@@ -597,8 +604,10 @@
 				position: absolute;
 				inset: -12px -4px;
 			}
-			&:hover{
-				color: var(--blue-700);
+			@include hover{
+				&:hover{
+					color: var(--blue-700);
+				}
 			}
 			&:focus-visible{
 				outline: 2px solid var(--blue);
@@ -643,9 +652,11 @@
 				position: absolute;
 				inset: -10px;
 			}
-			&:hover{
-				background: var(--line);
-				color: var(--ink);
+			@include hover{
+				&:hover{
+					background: var(--line);
+					color: var(--ink);
+				}
 			}
 			&[hidden]{
 				display: none;
@@ -699,8 +710,10 @@
 		font-size: 20px;
 		font-weight: 700;
 		line-height: 1;
-		&:hover{
-			background: var(--line-2);
+		@include hover{
+			&:hover{
+				background: var(--line-2);
+			}
 		}
 	}
 

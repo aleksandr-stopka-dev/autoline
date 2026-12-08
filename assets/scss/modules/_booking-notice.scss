@@ -108,7 +108,11 @@
 			background: var(--paper);
 			color: var(--ink);
 			text-decoration: none;
-			&:hover,
+			@include hover{
+				&:hover{
+					background: var(--line);
+				}
+			}
 			&:focus-visible{
 				background: var(--line);
 			}

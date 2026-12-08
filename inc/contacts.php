@@ -73,7 +73,10 @@ function autoline_messengers_sorted() {
 }
 
 function autoline_booking_url() {
-    return autoline_has_booking_form() ? '#book' : home_url('/#book');
+    if (autoline_has_booking_form()) return '#book';
+    if (is_post_type_archive('route') || autoline_current_hub()) return '#schedule';
+
+    return get_post_type_archive_link('route');
 }
 
 function autoline_has_booking_form() {

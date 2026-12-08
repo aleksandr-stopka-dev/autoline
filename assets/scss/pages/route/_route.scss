@@ -33,8 +33,12 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
-		@media (min-width: 861px) and (max-width: 1100px){
+		@media (min-width: 1008px) and (max-width: 1100px){
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		@media (max-width: 1007px){
+			max-width: none;
 		}
 
 		.hero__fact{
@@ -128,9 +132,11 @@
 	color: var(--white);
 	font-weight: 600;
 	text-decoration: none;
-	&:hover{
-		color: var(--white);
-		border-color: var(--on-dark-muted);
+	@include hover{
+		&:hover{
+			color: var(--white);
+			border-color: var(--on-dark-muted);
+		}
 	}
 }
 
@@ -161,8 +167,10 @@
 	a{
 		color: var(--on-dark);
 		text-decoration: none;
-		&:hover{
-			color: var(--white);
+		@include hover{
+			&:hover{
+				color: var(--white);
+			}
 		}
 	}
 	[aria-current]{
@@ -260,8 +268,10 @@
 		&--next{
 			right: -6px;
 		}
-		&:hover{
-			border-color: var(--ink);
+		@include hover{
+			&:hover{
+				border-color: var(--ink);
+			}
 		}
 		&:disabled{
 			opacity: 0;
@@ -304,8 +314,10 @@
 		color: var(--ink);
 		cursor: pointer;
 
-		&:hover{
-			border-color: var(--ink);
+		@include hover{
+			&:hover{
+				border-color: var(--ink);
+			}
 		}
 
 		&:has(input:checked){
@@ -322,8 +334,10 @@
 		&.is-off{
 			opacity: 0.4;
 			cursor: not-allowed;
-			&:hover{
-				border-color: var(--line);
+			@include hover{
+				&:hover{
+					border-color: var(--line);
+				}
 			}
 		}
 	}
@@ -395,7 +409,11 @@
 		width: 0;
 		height: 0;
 		outline: none;
-		&:hover,
+		@include hover{
+			&:hover{
+				z-index: 5;
+			}
+		}
 		&:focus-within,
 		&:focus{
 			z-index: 5;
@@ -407,7 +425,11 @@
 			left: auto !important;
 			top: auto !important;
 			padding: 0 4px 20px 40px;
-			&:hover,
+			@include hover{
+				&:hover{
+					z-index: auto;
+				}
+			}
 			&:focus-within,
 			&:focus{
 				z-index: auto;
@@ -447,7 +469,11 @@
 		.route-line__node--cp &{
 			border-color: var(--red);
 		}
-		.route-line__node:hover &,
+		@include hover{
+			.route-line__node:hover &{
+				transform: scale(1.2);
+			}
+		}
 		.route-line__node:focus-within &,
 		.route-line__node:focus &{
 			transform: scale(1.2);
@@ -464,7 +490,11 @@
 				left: 0;
 				top: -2px;
 			}
-			.route-line__node:hover &,
+			@include hover{
+				.route-line__node:hover &{
+					transform: none;
+				}
+			}
 			.route-line__node:focus-within &,
 			.route-line__node:focus &{
 				transform: none;
@@ -493,7 +523,12 @@
 		.is-below &{
 			top: 20px;
 		}
-		.route-line__node:hover &,
+		@include hover{
+			.route-line__node:hover &{
+				background: var(--white);
+				box-shadow: 0 12px 28px rgba(19, 22, 28, 0.18);
+			}
+		}
 		.route-line__node:focus-within &,
 		.route-line__node:focus &{
 			background: var(--white);
@@ -564,7 +599,11 @@
 		align-items: inherit;
 		gap: 2px;
 		width: 100%;
-		.route-line__node:hover &,
+		@include hover{
+			.route-line__node:hover &{
+				display: flex;
+			}
+		}
 		.route-line__node:focus-within &,
 		.route-line__node:focus &{
 			display: flex;
@@ -674,9 +713,11 @@
 	font-size: 14px;
 	font-weight: 700;
 	cursor: pointer;
-	&:hover{
-		background: var(--ink);
-		color: var(--white);
+	@include hover{
+		&:hover{
+			background: var(--ink);
+			color: var(--white);
+		}
 	}
 }
 
@@ -992,8 +1033,10 @@
 		background: var(--ink);
 		color: var(--white);
 		text-decoration: none;
-		&:hover{
-			color: var(--white);
+		@include hover{
+			&:hover{
+				color: var(--white);
+			}
 		}
 	}
 
@@ -1128,9 +1171,11 @@
 			height: 18px;
 			stroke-width: 2.2;
 		}
-		&:hover{
-			border-color: var(--ink);
-			color: var(--ink);
+		@include hover{
+			&:hover{
+				border-color: var(--ink);
+				color: var(--ink);
+			}
 		}
 	}
 

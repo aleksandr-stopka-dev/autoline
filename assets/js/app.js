@@ -1127,96 +1127,6 @@ document.querySelectorAll('[data-days]').forEach((root) => {
 	});
 })();
 
-(() => {
-	const dialog = document.querySelector('[data-review-dialog]');
-	const openers = [...document.querySelectorAll('[data-review-open]')];
-	if (!dialog || !openers.length || typeof dialog.showModal !== 'function') return;
-	let opener = openers[0];
-
-	const form = dialog.querySelector('[data-review-form]');
-	const status = form.querySelector('.review-form__status');
-	const submit = form.querySelector('[type="submit"]');
-
-	const setError = (name, message) => {
-		const field = form.querySelector(`[data-field="${name}"]`);
-		if (!field) return;
-		const input = field.querySelector('.field__input');
-		const error = field.querySelector('.field__error');
-		field.classList.toggle('is-error', !!message);
-		input.setAttribute('aria-invalid', message ? 'true' : 'false');
-		error.hidden = !message;
-		error.textContent = message || '';
-	};
-
-	const showStatus = (message, isError) => {
-		status.hidden = false;
-		status.textContent = message;
-		status.classList.toggle('is-error', isError);
-	};
-
-	openers.forEach((btn) => btn.addEventListener('click', () => {
-		opener = btn;
-		status.hidden = true;
-		dialog.showModal();
-		dialog.focus();
-		document.body.classList.add('is-locked');
-	}));
-
-	dialog.addEventListener('close', () => {
-		document.body.classList.remove('is-locked');
-		opener.focus();
-	});
-
-	dialog.querySelector('[data-review-close]').addEventListener('click', () => dialog.close());
-
-	dialog.addEventListener('click', (e) => {
-		if (e.target === dialog) dialog.close();
-	});
-
-	form.addEventListener('input', (e) => {
-		if (e.target.name) setError(e.target.name, '');
-	});
-
-	form.addEventListener('submit', async (e) => {
-		e.preventDefault();
-
-		const name = form.elements.name.value.trim();
-		const text = form.elements.text.value.trim();
-		setError('name', name ? '' : 'Напишите, как вас зовут');
-		setError('text', text.length >= 10 ? '' : 'Напишите отзыв — хотя бы пару слов');
-		const invalid = form.querySelector('[aria-invalid="true"]');
-		if (invalid) {
-			invalid.focus();
-			return;
-		}
-
-		submit.disabled = true;
-		try {
-			const response = await fetch(form.getAttribute('action'), {
-				method: 'POST',
-				body: await formBody(form),
-				headers: { 'X-Requested-With': 'fetch' },
-				credentials: 'same-origin',
-			});
-			const result = await response.json();
-
-			if (result.success) {
-				form.reset();
-				showStatus(result.data.message, false);
-				form.dispatchEvent(new CustomEvent('review:sent', { bubbles: true }));
-			} else if (result.data && result.data.field) {
-				setError(result.data.field, result.data.message);
-			} else {
-				showStatus(result.data?.message || 'Не удалось отправить отзыв.', true);
-			}
-		} catch (err) {
-			showStatus('Не удалось отправить отзыв. Напишите нам в мессенджер.', true);
-		} finally {
-			submit.disabled = false;
-		}
-	});
-})();
-
 document.querySelectorAll('[data-toggle]').forEach((btn) => {
 	const target = document.getElementById(btn.getAttribute('aria-controls'));
 	const label = btn.querySelector('[data-toggle-label]');
@@ -1650,7 +1560,6 @@ document.querySelectorAll('[data-route-expand]').forEach((btn) => {
 	}, true);
 
 	document.addEventListener('booking:sent', () => goal('booking_sent', { page: location.pathname }));
-	document.addEventListener('review:sent', () => goal('review_sent'));
 })();
 
 document.addEventListener('submit', (e) => {
